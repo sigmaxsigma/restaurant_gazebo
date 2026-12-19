@@ -1,0 +1,218 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+<world name="cafe_wide">
+  <include><uri>model://ground_plane</uri></include>
+  <include><uri>model://sun</uri></include>
+  <physics type="ode"><max_step_size>0.001</max_step_size><real_time_factor>1</real_time_factor></physics>
+  <model name="wall_n"><static>true</static><pose>0 6.5 0.75 0 0 0</pose>
+    <link name="l"><visual name="v1"><geometry><box><size>14 0.2 1.5</size></box></geometry><material><ambient>0.9 0.85 0.75 1</ambient></material></visual>
+    <collision name="c1"><geometry><box><size>14 0.2 1.5</size></box></geometry></collision></link></model>
+  <model name="wall_s"><static>true</static><pose>0 -6.5 0.75 0 0 0</pose>
+    <link name="l"><visual name="v1"><geometry><box><size>14 0.2 1.5</size></box></geometry><material><ambient>0.9 0.85 0.75 1</ambient></material></visual>
+    <collision name="c1"><geometry><box><size>14 0.2 1.5</size></box></geometry></collision></link></model>
+  <model name="wall_e"><static>true</static><pose>7 0 0.75 0 0 0</pose>
+    <link name="l"><visual name="v1"><geometry><box><size>0.2 13 1.5</size></box></geometry><material><ambient>0.9 0.85 0.75 1</ambient></material></visual>
+    <collision name="c1"><geometry><box><size>0.2 13 1.5</size></box></geometry></collision></link></model>
+  <model name="wall_w"><static>true</static><pose>-7 0 0.75 0 0 0</pose>
+    <link name="l"><visual name="v1"><geometry><box><size>0.2 13 1.5</size></box></geometry><material><ambient>0.9 0.85 0.75 1</ambient></material></visual>
+    <collision name="c1"><geometry><box><size>0.2 13 1.5</size></box></geometry></collision></link></model>
+  <model name="floor"><static>true</static><pose>0 0 0.005 0 0 0</pose>
+    <link name="l"><visual name="v1"><geometry><box><size>14 13 0.01</size></box></geometry><material><ambient>0.55 0.35 0.2 1</ambient></material></visual>
+    <collision name="c1"><geometry><box><size>14 13 0.01</size></box></geometry></collision></link></model>
+  <include>
+    <name>table0</name>
+    <uri>model://cafe_table</uri>
+    <pose>-3 3 0 0 0 0</pose>
+  </include>
+  <model name="chair_a0">
+    <static>true</static>
+    <pose>-3 3.7 0 0 0 3.14159</pose>
+    <link name="l">
+      <visual name="v1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry></collision>
+      <visual name="v2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry></collision>
+    </link>
+  </model>
+  <model name="chair_b0">
+    <static>true</static>
+    <pose>-3 2.3 0 0 0 0</pose>
+    <link name="l">
+      <visual name="v1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry></collision>
+      <visual name="v2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry></collision>
+    </link>
+  </model>
+  <include>
+    <name>table1</name>
+    <uri>model://cafe_table</uri>
+    <pose>-3 -3 0 0 0 0</pose>
+  </include>
+  <model name="chair_a1">
+    <static>true</static>
+    <pose>-3 -2.3 0 0 0 3.14159</pose>
+    <link name="l">
+      <visual name="v1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry></collision>
+      <visual name="v2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry></collision>
+    </link>
+  </model>
+  <model name="chair_b1">
+    <static>true</static>
+    <pose>-3 -3.7 0 0 0 0</pose>
+    <link name="l">
+      <visual name="v1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry></collision>
+      <visual name="v2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry></collision>
+    </link>
+  </model>
+  <include>
+    <name>table2</name>
+    <uri>model://cafe_table</uri>
+    <pose>0 3 0 0 0 0</pose>
+  </include>
+  <model name="chair_a2">
+    <static>true</static>
+    <pose>0 3.7 0 0 0 3.14159</pose>
+    <link name="l">
+      <visual name="v1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry></collision>
+      <visual name="v2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry></collision>
+    </link>
+  </model>
+  <model name="chair_b2">
+    <static>true</static>
+    <pose>0 2.3 0 0 0 0</pose>
+    <link name="l">
+      <visual name="v1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry></collision>
+      <visual name="v2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry></collision>
+    </link>
+  </model>
+  <include>
+    <name>table3</name>
+    <uri>model://cafe_table</uri>
+    <pose>0 -3 0 0 0 0</pose>
+  </include>
+  <model name="chair_a3">
+    <static>true</static>
+    <pose>0 -2.3 0 0 0 3.14159</pose>
+    <link name="l">
+      <visual name="v1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry></collision>
+      <visual name="v2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry></collision>
+    </link>
+  </model>
+  <model name="chair_b3">
+    <static>true</static>
+    <pose>0 -3.7 0 0 0 0</pose>
+    <link name="l">
+      <visual name="v1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry></collision>
+      <visual name="v2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry></collision>
+    </link>
+  </model>
+  <include>
+    <name>table4</name>
+    <uri>model://cafe_table</uri>
+    <pose>3 3 0 0 0 0</pose>
+  </include>
+  <model name="chair_a4">
+    <static>true</static>
+    <pose>3 3.7 0 0 0 3.14159</pose>
+    <link name="l">
+      <visual name="v1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry></collision>
+      <visual name="v2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry></collision>
+    </link>
+  </model>
+  <model name="chair_b4">
+    <static>true</static>
+    <pose>3 2.3 0 0 0 0</pose>
+    <link name="l">
+      <visual name="v1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry></collision>
+      <visual name="v2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry></collision>
+    </link>
+  </model>
+  <include>
+    <name>table5</name>
+    <uri>model://cafe_table</uri>
+    <pose>3 -3 0 0 0 0</pose>
+  </include>
+  <model name="chair_a5">
+    <static>true</static>
+    <pose>3 -2.3 0 0 0 3.14159</pose>
+    <link name="l">
+      <visual name="v1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry></collision>
+      <visual name="v2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry></collision>
+    </link>
+  </model>
+  <model name="chair_b5">
+    <static>true</static>
+    <pose>3 -3.7 0 0 0 0</pose>
+    <link name="l">
+      <visual name="v1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c1"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.42 0.42 0.05</size></box></geometry></collision>
+      <visual name="v2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry><material><ambient>0.3 0.2 0.1 1</ambient></material></visual>
+      <collision name="c2"><pose>0 -0.19 0.75 0 0 0</pose><geometry><box><size>0.42 0.05 0.6</size></box></geometry></collision>
+    </link>
+  </model>
+  <model name="plant0">
+    <static>true</static>
+    <pose>6 5 0 0 0 0</pose>
+    <link name="l">
+      <visual name="v1"><pose>0 0 0.15 0 0 0</pose><geometry><cylinder><radius>0.2</radius><length>0.3</length></cylinder></geometry><material><ambient>0.45 0.3 0.18 1</ambient></material></visual>
+      <collision name="c1"><pose>0 0 0.15 0 0 0</pose><geometry><cylinder><radius>0.2</radius><length>0.3</length></cylinder></geometry></collision>
+      <visual name="v2"><pose>0 0 0.75 0 0 0</pose><geometry><sphere><radius>0.4</radius></sphere></geometry><material><ambient>0.15 0.45 0.15 1</ambient></material></visual>
+      <collision name="c2"><pose>0 0 0.75 0 0 0</pose><geometry><sphere><radius>0.4</radius></sphere></geometry></collision>
+    </link>
+  </model>
+  <model name="plant1">
+    <static>true</static>
+    <pose>-6 5 0 0 0 0</pose>
+    <link name="l">
+      <visual name="v1"><pose>0 0 0.15 0 0 0</pose><geometry><cylinder><radius>0.2</radius><length>0.3</length></cylinder></geometry><material><ambient>0.45 0.3 0.18 1</ambient></material></visual>
+      <collision name="c1"><pose>0 0 0.15 0 0 0</pose><geometry><cylinder><radius>0.2</radius><length>0.3</length></cylinder></geometry></collision>
+      <visual name="v2"><pose>0 0 0.75 0 0 0</pose><geometry><sphere><radius>0.4</radius></sphere></geometry><material><ambient>0.15 0.45 0.15 1</ambient></material></visual>
+      <collision name="c2"><pose>0 0 0.75 0 0 0</pose><geometry><sphere><radius>0.4</radius></sphere></geometry></collision>
+    </link>
+  </model>
+  <model name="plant2">
+    <static>true</static>
+    <pose>6 -5 0 0 0 0</pose>
+    <link name="l">
+      <visual name="v1"><pose>0 0 0.15 0 0 0</pose><geometry><cylinder><radius>0.2</radius><length>0.3</length></cylinder></geometry><material><ambient>0.45 0.3 0.18 1</ambient></material></visual>
+      <collision name="c1"><pose>0 0 0.15 0 0 0</pose><geometry><cylinder><radius>0.2</radius><length>0.3</length></cylinder></geometry></collision>
+      <visual name="v2"><pose>0 0 0.75 0 0 0</pose><geometry><sphere><radius>0.4</radius></sphere></geometry><material><ambient>0.15 0.45 0.15 1</ambient></material></visual>
+      <collision name="c2"><pose>0 0 0.75 0 0 0</pose><geometry><sphere><radius>0.4</radius></sphere></geometry></collision>
+    </link>
+  </model>
+  <model name="plant3">
+    <static>true</static>
+    <pose>-6 -5 0 0 0 0</pose>
+    <link name="l">
+      <visual name="v1"><pose>0 0 0.15 0 0 0</pose><geometry><cylinder><radius>0.2</radius><length>0.3</length></cylinder></geometry><material><ambient>0.45 0.3 0.18 1</ambient></material></visual>
+      <collision name="c1"><pose>0 0 0.15 0 0 0</pose><geometry><cylinder><radius>0.2</radius><length>0.3</length></cylinder></geometry></collision>
+      <visual name="v2"><pose>0 0 0.75 0 0 0</pose><geometry><sphere><radius>0.4</radius></sphere></geometry><material><ambient>0.15 0.45 0.15 1</ambient></material></visual>
+      <collision name="c2"><pose>0 0 0.75 0 0 0</pose><geometry><sphere><radius>0.4</radius></sphere></geometry></collision>
+    </link>
+  </model>
+  <include>
+    <name>bar0</name>
+    <uri>model://table</uri>
+    <pose>0 -5.5 0 0 0 0</pose>
+  </include>
+
+</world></sdf>

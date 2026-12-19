@@ -1,0 +1,8 @@
+laser_filter:
+  ros__parameters:
+    scan_filter_chain:
+      - name: self_filter
+        type: laser_filters/LaserScanRangeFilter
+        params:
+          lower_threshold: 0.5
+          upper_threshold: 8.0

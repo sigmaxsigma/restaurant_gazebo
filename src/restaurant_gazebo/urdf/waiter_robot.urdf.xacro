@@ -1,0 +1,350 @@
+<?xml version="1.0"?>
+<robot name="waiter" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="use_ros2_control" default="false"/>
+  <xacro:arg name="controllers_yaml" default="$(find restaurant_gazebo)/params/controllers.yaml"/>
+
+  <xacro:property name="s" value="0.75"/>
+  <xacro:property name="sep" value="0.5"/>
+  <xacro:property name="wr" value="0.1"/>
+  <xacro:property name="ww" value="0.04"/>
+
+  <material name="blue"><color rgba="0.2 0.3 0.8 1"/></material>
+  <material name="black"><color rgba="0.1 0.1 0.1 1"/></material>
+  <material name="grey"><color rgba="0.5 0.5 0.5 1"/></material>
+  <material name="white"><color rgba="0.95 0.95 0.95 1"/></material>
+  <material name="red"><color rgba="0.8 0.1 0.1 1"/></material>
+  <material name="green"><color rgba="0.1 0.8 0.1 1"/></material>
+  <material name="steel"><color rgba="0.75 0.76 0.8 1"/></material>
+  <material name="food"><color rgba="0.8 0.5 0.2 1"/></material>
+  <material name="vest"><color rgba="0.10 0.18 0.45 1"/></material>
+  <material name="capred"><color rgba="0.70 0.05 0.05 1"/></material>
+  <material name="skin"><color rgba="0.95 0.82 0.70 1"/></material>
+
+  <link name="base_footprint"/>
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/><child link="base_link"/>
+    <origin xyz="0 0 ${s*0.1}" rpy="0 0 0"/>
+  </joint>
+  <link name="base_link">
+    <visual><geometry><box size="${s*0.6} ${s*0.5} ${s*0.15}"/></geometry><material name="blue"/></visual>
+    <collision><geometry><box size="${s*0.6} ${s*0.5} ${s*0.15}"/></geometry></collision>
+    <inertial><mass value="20.0"/><inertia ixx="0.5" ixy="0" ixz="0" iyy="0.5" iyz="0" izz="0.5"/></inertial>
+  </link>
+  <link name="left_wheel">
+    <visual><geometry><cylinder radius="${s*wr}" length="${s*ww}"/></geometry><material name="black"/></visual>
+    <collision><geometry><cylinder radius="${s*wr}" length="${s*ww}"/></geometry></collision>
+    <inertial><mass value="1.0"/><inertia ixx="0.005" ixy="0" ixz="0" iyy="0.005" iyz="0" izz="0.008"/></inertial>
+  </link>
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/><child link="left_wheel"/>
+    <origin xyz="${-s*0.15} ${s*sep/2} 0.0" rpy="-1.5708 0 0"/><axis xyz="0 0 1"/>
+  </joint>
+  <link name="right_wheel">
+    <visual><geometry><cylinder radius="${s*wr}" length="${s*ww}"/></geometry><material name="black"/></visual>
+    <collision><geometry><cylinder radius="${s*wr}" length="${s*ww}"/></geometry></collision>
+    <inertial><mass value="1.0"/><inertia ixx="0.005" ixy="0" ixz="0" iyy="0.005" iyz="0" izz="0.008"/></inertial>
+  </link>
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/><child link="right_wheel"/>
+    <origin xyz="${-s*0.15} -${s*sep/2} 0.0" rpy="-1.5708 0 0"/><axis xyz="0 0 1"/>
+  </joint>
+  <gazebo reference="left_wheel">
+    <mu1>1.0</mu1><mu2>1.0</mu2>
+    <kp>1000000.0</kp><kd>1.0</kd>
+    <minDepth>0.001</minDepth><maxVel>0.1</maxVel>
+  </gazebo>
+  <gazebo reference="right_wheel">
+    <mu1>1.0</mu1><mu2>1.0</mu2>
+    <kp>1000000.0</kp><kd>1.0</kd>
+    <minDepth>0.001</minDepth><maxVel>0.1</maxVel>
+  </gazebo>
+  <link name="caster">
+    <visual><geometry><sphere radius="${s*0.05}"/></geometry><material name="grey"/></visual>
+    <collision><geometry><sphere radius="${s*0.05}"/></geometry></collision>
+    <inertial><mass value="0.5"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial>
+  </link>
+  <joint name="caster_joint" type="fixed">
+    <parent link="base_link"/><child link="caster"/><origin xyz="${s*0.25} 0 ${-s*0.05}"/>
+  </joint>
+  <gazebo reference="caster"><mu1>0.001</mu1><mu2>0.001</mu2></gazebo>
+
+  <!-- الجسم: فيست كحلي -->
+  <link name="torso">
+    <visual><geometry><box size="${s*0.35} ${s*0.25} ${s*1.0}"/></geometry><material name="vest"/></visual>
+    <collision><geometry><box size="${s*0.35} ${s*0.25} ${s*1.0}"/></geometry></collision>
+    <inertial><mass value="4.0"/><inertia ixx="0.4" ixy="0" ixz="0" iyy="0.4" iyz="0" izz="0.15"/></inertial>
+  </link>
+  <joint name="torso_joint" type="fixed">
+    <parent link="base_link"/><child link="torso"/><origin xyz="0 0 ${s*0.6}"/>
+  </joint>
+
+  <!-- ببيونة حمرا -->
+  <link name="bowtie">
+    <visual><geometry><box size="${s*0.03} ${s*0.12} ${s*0.07}"/></geometry><material name="capred"/></visual>
+    <inertial><mass value="0.05"/><inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/></inertial>
+  </link>
+  <joint name="bowtie_joint" type="fixed">
+    <parent link="torso"/><child link="bowtie"/><origin xyz="${s*0.18} 0 ${s*0.45}"/>
+  </joint>
+
+  <!-- الرقبة -->
+  <link name="neck">
+    <visual><geometry><box size="${s*0.08} ${s*0.08} ${s*0.1}"/></geometry><material name="skin"/></visual>
+    <inertial><mass value="0.2"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial>
+  </link>
+  <joint name="neck_joint" type="fixed">
+    <parent link="torso"/><child link="neck"/><origin xyz="0 0 ${s*0.55}"/>
+  </joint>
+
+  <!-- الرأس -->
+  <link name="head">
+    <visual><geometry><box size="${s*0.22} ${s*0.2} ${s*0.22}"/></geometry><material name="skin"/></visual>
+    <collision><geometry><box size="${s*0.22} ${s*0.2} ${s*0.22}"/></geometry></collision>
+    <inertial><mass value="0.8"/><inertia ixx="0.008" ixy="0" ixz="0" iyy="0.008" iyz="0" izz="0.008"/></inertial>
+  </link>
+  <joint name="head_joint" type="fixed">
+    <parent link="neck"/><child link="head"/><origin xyz="0 0 ${s*0.08}"/>
+  </joint>
+
+  <!-- شاشة الوش -->
+  <link name="face_screen">
+    <visual><geometry><box size="${s*0.02} ${s*0.14} ${s*0.10}"/></geometry><material name="black"/></visual>
+    <inertial><mass value="0.05"/><inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/></inertial>
+  </link>
+  <joint name="face_joint" type="fixed">
+    <parent link="head"/><child link="face_screen"/><origin xyz="${s*0.115} 0 0"/>
+  </joint>
+
+  <!-- العينين الخضر -->
+  <link name="eye_l">
+    <visual><geometry><box size="${s*0.01} ${s*0.03} ${s*0.03}"/></geometry><material name="green"/></visual>
+    <inertial><mass value="0.01"/><inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001"/></inertial>
+  </link>
+  <joint name="eye_l_joint" type="fixed">
+    <parent link="head"/><child link="eye_l"/><origin xyz="${s*0.126} ${s*0.04} ${s*0.02}"/>
+  </joint>
+  <link name="eye_r">
+    <visual><geometry><box size="${s*0.01} ${s*0.03} ${s*0.03}"/></geometry><material name="green"/></visual>
+    <inertial><mass value="0.01"/><inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001"/></inertial>
+  </link>
+  <joint name="eye_r_joint" type="fixed">
+    <parent link="head"/><child link="eye_r"/><origin xyz="${s*0.126} ${-s*0.04} ${s*0.02}"/>
+  </joint>
+
+  <!-- الطربوش الأحمر -->
+  <link name="cap">
+    <visual><geometry><cylinder radius="${s*0.12}" length="${s*0.05}"/></geometry><material name="capred"/></visual>
+    <inertial><mass value="0.05"/><inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/></inertial>
+  </link>
+  <joint name="cap_joint" type="fixed">
+    <parent link="head"/><child link="cap"/><origin xyz="0 0 ${s*0.13}"/>
+  </joint>
+  <link name="cap_brim">
+    <visual><geometry><box size="${s*0.10} ${s*0.16} ${s*0.02}"/></geometry><material name="capred"/></visual>
+    <inertial><mass value="0.02"/><inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001"/></inertial>
+  </link>
+  <joint name="brim_joint" type="fixed">
+    <parent link="head"/><child link="cap_brim"/><origin xyz="${s*0.12} 0 ${s*0.11}"/>
+  </joint>
+
+  <!-- الكاميرا -->
+  <link name="camera_link">
+    <visual><geometry><box size="${s*0.02} ${s*0.06} ${s*0.02}"/></geometry><material name="black"/></visual>
+    <inertial><mass value="0.05"/><inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/></inertial>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="head"/><child link="camera_link"/><origin xyz="${s*0.12} 0 ${s*0.06}"/>
+  </joint>
+  <gazebo reference="camera_link">
+    <sensor type="camera" name="eye">
+      <update_rate>15</update_rate>
+      <camera><horizontal_fov>1.2</horizontal_fov>
+        <image><width>640</width><height>480</height></image>
+        <clip><near>0.05</near><far>20</far></clip></camera>
+      <plugin name="eye_ctrl" filename="libgazebo_ros_camera.so">
+        <ros><remapping>~/image_raw:=camera/image_raw</remapping></ros>
+        <frame_name>camera_link</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <!-- الدراعين -->
+  <xacro:macro name="arm" params="side reflect">
+    <link name="${side}_upper_arm">
+      <visual><origin xyz="${s*0.175} 0 0"/><geometry><box size="${s*0.35} ${s*0.07} ${s*0.07}"/></geometry><material name="white"/></visual>
+      <collision><origin xyz="${s*0.175} 0 0"/><geometry><box size="${s*0.35} ${s*0.07} ${s*0.07}"/></geometry></collision>
+      <inertial><mass value="0.3"/><inertia ixx="0.003" ixy="0" ixz="0" iyy="0.003" iyz="0" izz="0.003"/></inertial>
+    </link>
+    <joint name="${side}_shoulder" type="fixed">
+      <parent link="torso"/><child link="${side}_upper_arm"/>
+      <origin xyz="0 ${reflect*s*0.2} ${s*0.45}" rpy="0 1.5708 0"/>
+    </joint>
+    <link name="${side}_forearm">
+      <visual><origin xyz="${s*0.175} 0 0"/><geometry><box size="${s*0.35} ${s*0.06} ${s*0.06}"/></geometry><material name="grey"/></visual>
+      <collision><origin xyz="${s*0.175} 0 0"/><geometry><box size="${s*0.35} ${s*0.06} ${s*0.06}"/></geometry></collision>
+      <inertial><mass value="0.25"/><inertia ixx="0.002" ixy="0" ixz="0" iyy="0.002" iyz="0" izz="0.002"/></inertial>
+    </link>
+    <joint name="${side}_elbow" type="fixed">
+      <parent link="${side}_upper_arm"/><child link="${side}_forearm"/>
+      <origin xyz="${s*0.35} 0 0" rpy="0 -1.5708 0"/>
+    </joint>
+  </xacro:macro>
+  <xacro:arm side="left" reflect="1"/>
+  <xacro:arm side="right" reflect="-1"/>
+
+  <!-- الصينية -->
+  <link name="plate">
+    <visual><geometry><cylinder radius="${s*0.24}" length="${s*0.025}"/></geometry><material name="steel"/></visual>
+    <collision><geometry><cylinder radius="${s*0.24}" length="${s*0.025}"/></geometry></collision>
+    <inertial><mass value="0.2"/><inertia ixx="0.002" ixy="0" ixz="0" iyy="0.002" iyz="0" izz="0.002"/></inertial>
+  </link>
+  <joint name="plate_joint" type="fixed">
+    <parent link="torso"/><child link="plate"/><origin xyz="${s*0.35} 0 ${s*0.145}"/>
+  </joint>
+  <link name="food">
+    <visual><geometry><cylinder radius="${s*0.1}" length="${s*0.06}"/></geometry><material name="food"/></visual>
+    <inertial><mass value="0.1"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial>
+  </link>
+  <joint name="food_joint" type="fixed">
+    <parent link="plate"/><child link="food"/><origin xyz="0 0 ${s*0.045}"/>
+  </joint>
+
+  <!-- الليدار: قدّام القاعدة، تحت التورس (خارج جسم الروبوت) لتجنب self-scan -->
+  <link name="lidar_link">
+    <visual><geometry><cylinder radius="${s*0.05}" length="${s*0.04}"/></geometry><material name="red"/></visual>
+    <collision><geometry><cylinder radius="${s*0.05}" length="${s*0.04}"/></geometry></collision>
+    <inertial><mass value="0.1"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <!-- Front of base, above wheels/caster/base top, ahead of torso. Clear 360 view. -->
+    <parent link="base_link"/><child link="lidar_link"/><origin xyz="0.26 0 0.20"/>
+  </joint>
+  <gazebo reference="lidar_link">
+    <sensor type="ray" name="lidar">
+      <visualize>true</visualize><update_rate>10</update_rate>
+      <ray><scan><horizontal><samples>360</samples><resolution>1</resolution>
+        <min_angle>-3.14159</min_angle><max_angle>3.14159</max_angle></horizontal></scan>
+        <range><min>0.25</min><max>12.0</max><resolution>0.01</resolution></range>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.01</stddev>
+        </noise></ray>
+      <plugin name="lidar_ctrl" filename="libgazebo_ros_ray_sensor.so">
+        <ros>
+          <!-- publish raw scan; filter_scan.py republishes clean /scan -->
+          <remapping>~/out:=scan_raw</remapping>
+        </ros>
+        <output_type>sensor_msgs/LaserScan</output_type>
+        <frame_name>lidar_link</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <!-- الـ IMU -->
+  <link name="imu_link">
+    <visual><geometry><box size="${s*0.02} ${s*0.02} ${s*0.01}"/></geometry><material name="green"/></visual>
+    <inertial><mass value="0.01"/><inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/></inertial>
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <parent link="torso"/><child link="imu_link"/><origin xyz="0 0 ${s*0.2}"/>
+  </joint>
+  <gazebo reference="imu_link">
+    <sensor type="imu" name="imu">
+      <always_on>true</always_on><update_rate>100</update_rate>
+      <!-- Realistic Gaussian noise + bias for sensor fusion practice. -->
+      <imu>
+        <angular_velocity>
+          <x><noise type="gaussian"><mean>0.0</mean><stddev>0.002</stddev><bias_mean>0.0001</bias_mean><bias_stddev>0.0005</bias_stddev></noise></x>
+          <y><noise type="gaussian"><mean>0.0</mean><stddev>0.002</stddev><bias_mean>0.0001</bias_mean><bias_stddev>0.0005</bias_stddev></noise></y>
+          <z><noise type="gaussian"><mean>0.0</mean><stddev>0.002</stddev><bias_mean>0.0001</bias_mean><bias_stddev>0.0005</bias_stddev></noise></z>
+        </angular_velocity>
+        <linear_acceleration>
+          <x><noise type="gaussian"><mean>0.0</mean><stddev>0.017</stddev><bias_mean>0.01</bias_mean><bias_stddev>0.003</bias_stddev></noise></x>
+          <y><noise type="gaussian"><mean>0.0</mean><stddev>0.017</stddev><bias_mean>0.01</bias_mean><bias_stddev>0.003</bias_stddev></noise></y>
+          <z><noise type="gaussian"><mean>0.0</mean><stddev>0.017</stddev><bias_mean>0.01</bias_mean><bias_stddev>0.003</bias_stddev></noise></z>
+        </linear_acceleration>
+      </imu>
+      <plugin name="imu_ctrl" filename="libgazebo_ros_imu_sensor.so">
+        <ros><remapping>~/out:=imu/data</remapping></ros>
+        <frame_name>imu_link</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <!-- ROS 2 Control hardware + Gazebo plugin (used by the active launches). -->
+  <xacro:if value="$(arg use_ros2_control)">
+    <ros2_control name="GazeboSystem" type="system">
+      <hardware>
+        <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+      </hardware>
+      <joint name="left_wheel_joint">
+        <command_interface name="velocity">
+          <param name="min">-25.0</param>
+          <param name="max">25.0</param>
+        </command_interface>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+      <joint name="right_wheel_joint">
+        <command_interface name="velocity">
+          <param name="min">-25.0</param>
+          <param name="max">25.0</param>
+        </command_interface>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+    </ros2_control>
+
+    <gazebo>
+      <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+        <robot_param>robot_description</robot_param>
+        <robot_param_node>robot_state_publisher</robot_param_node>
+        <parameters>$(arg controllers_yaml)</parameters>
+      </plugin>
+    </gazebo>
+  </xacro:if>
+
+  <!-- Legacy Gazebo-only plugins kept for the pre-control fallback launches. -->
+  <xacro:unless value="$(arg use_ros2_control)">
+    <gazebo>
+      <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
+        <ros><remapping>cmd_vel:=cmd_vel</remapping><remapping>odom:=odom</remapping></ros>
+        <update_rate>50</update_rate>
+        <left_joint>left_wheel_joint</left_joint>
+        <right_joint>right_wheel_joint</right_joint>
+        <wheel_separation>${s*sep}</wheel_separation>
+        <wheel_diameter>${s*wr*2}</wheel_diameter>
+        <max_wheel_torque>12</max_wheel_torque>
+        <max_wheel_acceleration>0.3</max_wheel_acceleration>
+        <publish_odom>true</publish_odom>
+        <publish_odom_tf>true</publish_odom_tf>
+        <publish_wheel_tf>false</publish_wheel_tf>
+        <odometry_frame>odom</odometry_frame>
+        <robot_base_frame>base_footprint</robot_base_frame>
+      </plugin>
+      <plugin name="joint_states" filename="libgazebo_ros_joint_state_publisher.so">
+        <ros><remapping>~/out:=joint_states</remapping></ros>
+        <update_rate>30</update_rate>
+        <joint_name>left_wheel_joint</joint_name>
+        <joint_name>right_wheel_joint</joint_name>
+      </plugin>
+    </gazebo>
+  </xacro:unless>
+  <gazebo reference="base_link"><material>Gazebo/Blue</material></gazebo>
+  <gazebo reference="torso"><material>Gazebo/DarkBlue</material></gazebo>
+  <gazebo reference="cap"><material>Gazebo/Red</material></gazebo>
+  <gazebo reference="cap_brim"><material>Gazebo/Red</material></gazebo>
+  <gazebo reference="bowtie"><material>Gazebo/Red</material></gazebo>
+  <gazebo reference="face_screen"><material>Gazebo/Black</material></gazebo>
+  <gazebo reference="eye_l"><material>Gazebo/Green</material></gazebo>
+  <gazebo reference="eye_r"><material>Gazebo/Green</material></gazebo>
+  <gazebo reference="plate"><material>Gazebo/Chrome</material></gazebo>
+  <gazebo reference="food"><material>Gazebo/Orange</material></gazebo>
+  <gazebo reference="neck"><material>Gazebo/Beige</material></gazebo>
+  <gazebo reference="head"><material>Gazebo/Beige</material></gazebo>
+  <gazebo reference="left_upper_arm"><material>Gazebo/White</material></gazebo>
+  <gazebo reference="right_upper_arm"><material>Gazebo/White</material></gazebo>
+  <gazebo reference="left_forearm"><material>Gazebo/Grey</material></gazebo>
+  <gazebo reference="right_forearm"><material>Gazebo/Grey</material></gazebo>
+</robot>

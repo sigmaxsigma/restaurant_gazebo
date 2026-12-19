@@ -1,0 +1,22 @@
+# Colcon build artifacts
+/build/
+/install/
+/log/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Editor/OS files
+.DS_Store
+*.swp
+
+# Generated TF inspection artifacts
+frames_*.gv
+frames_*.pdf
+
+# Demo logs (the MP4 is intentionally committed)
+videos/*.log
+
+# backups
+*.bak
